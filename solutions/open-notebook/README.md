@@ -31,7 +31,7 @@ Self-hosted [Open Notebook](https://github.com/lfnovo/open-notebook) on Railway:
 
 | Service | Source | Role |
 |---------|--------|------|
-| Open Notebook | `lfnovo/open_notebook:1.15.1` | Web app, API and background worker in one container (public, password). Uploaded files on a volume |
+| Open Notebook | `lfnovo/open_notebook:1.16.0` | Web app, API and background worker in one container (public, password). Uploaded files on a volume |
 | SurrealDB | `surrealdb/surrealdb:v2.7.0` | Database for notebooks, sources, notes, embeddings and the job queue (private, volume) |
 | Kokoro | `ghcr.io/remsky/kokoro-fastapi-cpu:v0.10.0` | OpenAI-compatible text-to-speech with 70+ voices, model included in the image (private) |
 
@@ -42,7 +42,7 @@ Self-hosted [Open Notebook](https://github.com/lfnovo/open-notebook) on Railway:
 - **Free podcast voices.** Kokoro runs as a private service. On first start, the template registers it in Open Notebook as a credential and a text-to-speech model, makes it the default text-to-speech model, and switches the built-in speaker profiles to Kokoro voices. Out of the box, those profiles use OpenAI voices and need an OpenAI key billed per minute.
 - **One URL.** The web app forwards `/api` to the API in the same container, so the browser, the REST API and the API docs all use the public URL. Port 5055 isn't exposed.
 - **Private database.** SurrealDB has no public URL and a generated user and password, instead of the `root`/`root` of the upstream compose file.
-- **Pinned versions.** Open Notebook 1.15.1, SurrealDB 2.7.0 and Kokoro-FastAPI 0.10.0 instead of `v1-latest`, `v2` and `latest`.
+- **Pinned versions.** Open Notebook 1.16.0, SurrealDB 2.7.0 and Kokoro-FastAPI 0.10.0 instead of `v1-latest`, `v2` and `latest`.
 - **Healthchecks** on `/api/auth/status` (passes when the web app and the API both answer), and on `/health` for SurrealDB and Kokoro.
 
 ## After deploy
