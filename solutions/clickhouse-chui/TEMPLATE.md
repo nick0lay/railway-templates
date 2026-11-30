@@ -75,7 +75,7 @@ If you need direct API access to ClickHouse (outside of CH-UI), you can add a pu
 |----------|-------------|
 | `CLICKHOUSE_PASSWORD` | Database password (`${{secret(32)}}` auto-generates) |
 | `CLICKHOUSE_USER` | Database username (default: `default`) |
-| `CLICKHOUSE_IMAGE_TAG` | Docker image tag for version control (default: `latest`) |
+| `CLICKHOUSE_IMAGE_TAG` | Docker image tag for version control (default: `26.8`) |
 | `CLICKHOUSE_DB` | Optional database to create on startup |
 | `CLICKHOUSE_ACCESS_MANAGEMENT` | SQL-driven access management (default: `0`) |
 
