@@ -38,9 +38,9 @@ This is a separate template. Our n8n 2.x templates stay on 2.x and are not chang
 
 | Service | Source | Role |
 |---------|--------|------|
-| n8n | `n8nio/n8n:3.4.0` | Editor, REST API and webhooks; puts executions on the queue (public, owner login) |
-| n8n-worker | `n8nio/n8n:3.4.0` | Runs all executions from the queue, including manual runs from the editor (private) |
-| n8n-runner | `n8nio/runners:3.4.0` | Runs Code node JavaScript and Python for the worker, isolated from n8n (private) |
+| n8n | `n8nio/n8n:3.4.1` | Editor, REST API and webhooks; puts executions on the queue (public, owner login) |
+| n8n-worker | `n8nio/n8n:3.4.1` | Runs all executions from the queue, including manual runs from the editor (private) |
+| n8n-runner | `n8nio/runners:3.4.1` | Runs Code node JavaScript and Python for the worker, isolated from n8n (private) |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Workflows, credentials, executions, binary data (private, volume) |
 | Redis | `redis:8.12` | Execution queue, append-only file on a volume, `noeviction` (private) |
 
@@ -52,7 +52,7 @@ This is a separate template. Our n8n 2.x templates stay on 2.x and are not chang
 - **No n8n volume.** In queue mode n8n 3 stores binary data in Postgres by default, the encryption key is a variable, and community nodes you install from the UI are reinstalled after a redeploy.
 - **Generated secrets.** `N8N_ENCRYPTION_KEY` (shared by main and worker), `N8N_OWNER_PASSWORD`, the runner token, and the Postgres and Redis passwords.
 - **Private by default.** Only `n8n` has a public domain. Worker, runners, Postgres and Redis have no domain or TCP proxy.
-- **Pinned versions.** n8n 3.4.0 on all three n8n services, Postgres 18, Redis 8.12.
+- **Pinned versions.** n8n 3.4.1 on all three n8n services, Postgres 18, Redis 8.12.
 - **No deprecation warnings at startup.** The webhook base URL uses `N8N_WEBHOOK_URL`, which replaces `WEBHOOK_URL` in n8n 3.
 
 ## After deploy
@@ -144,7 +144,7 @@ Add replicas to `n8n-worker` for more parallel executions. Each worker replica h
 
 ## Upgrading
 
-Change `n8n`, `n8n-worker` **and** `n8n-runner` to the same version, for example `n8nio/n8n:3.4.0` and `n8nio/runners:3.4.0`. The runner version must match n8n. The main instance migrates the database on start, so back up Postgres first. Avoid `latest`, `next`, `beta` and nightly tags. Release notes: https://docs.n8n.io/release-notes/
+Change `n8n`, `n8n-worker` **and** `n8n-runner` to the same version, for example `n8nio/n8n:3.4.1` and `n8nio/runners:3.4.1`. The runner version must match n8n. The main instance migrates the database on start, so back up Postgres first. Avoid `latest`, `next`, `beta` and nightly tags. Release notes: https://docs.n8n.io/release-notes/
 
 ## Troubleshooting
 
