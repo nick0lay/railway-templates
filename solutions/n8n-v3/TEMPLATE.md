@@ -36,7 +36,7 @@ n8n 3 is an early access release: n8n still marks every 3.x release as a pre-rel
 
 **This template:**
 
-- Pins n8n 3.4.0 on main, worker and runner, PostgreSQL 18 and Redis 8.12
+- Pins n8n 3.4.1 on main, worker and runner, PostgreSQL 18 and Redis 8.12
 - Creates the owner account before n8n listens, so there is no setup screen anyone could claim
 - Runs n8n in queue mode: main for the editor and webhooks, a worker for every execution
 - Runs Code nodes in an external task runner with a generated token, no internal-mode fallback
