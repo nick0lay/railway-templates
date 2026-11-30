@@ -44,7 +44,7 @@ API equivalent: `POST /openai/creds/your-instance` with `{"name","apiKey"}`, the
 
 **This template:**
 
-- Pins Evolution API 2.3.8 (newer images need a license activation), LiteLLM 1.110.3, PostgreSQL 18 and Redis 8.12
+- Pins Evolution API 2.3.8 (newer images need a license activation), LiteLLM 1.110.4, PostgreSQL 18 and Redis 8.12
 - Points Evolution API's OpenAI bot at LiteLLM over the private network (`OPENAI_BASE_URL`), so any provider works
 - Turns on only the OpenAI integration in Evolution API
 - Routes any model name to its provider out of the box; add aliases, fallbacks or Ollama in the LiteLLM UI
