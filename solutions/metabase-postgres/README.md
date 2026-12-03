@@ -30,7 +30,7 @@ Self-hosted [Metabase](https://www.metabase.com) on Railway with a PostgreSQL ap
 
 | Service | Source | Role |
 |---------|--------|------|
-| Metabase | `metabase/metabase:v0.65.6.4` | BI web app (public, login required) |
+| Metabase | `metabase/metabase:v0.65.8.1` | BI web app (public, login required) |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Metabase application database: users, settings, questions, dashboards (private, volume) |
 
 ## What this template does differently
