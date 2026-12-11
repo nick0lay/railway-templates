@@ -38,7 +38,7 @@ The earlier [`trigger-dev`](../trigger-dev/) template (v4.0.0, patched image) st
 | trigger.dev | image `ghcr.io/triggerdotdev/trigger.dev:v4.8.10` | Webapp, API, dashboard (public). Healthcheck `/healthcheck` |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:16` | Primary database (private) |
 | Redis | `redis:8.12` | Queues, cache, pub/sub (private) |
-| ClickHouse | `clickhouse/Dockerfile` (`clickhouse/clickhouse-server:26.10` plus one setting) | Analytics for runs and logs (private) |
+| ClickHouse | `clickhouse/Dockerfile` (`clickhouse/clickhouse-server:26.11` plus one setting) | Analytics for runs and logs (private) |
 | Bucket | Railway Bucket | S3-compatible storage for large payloads |
 | registry | `registry/Dockerfile` (`registry:2` with basic auth, volume at `/var/lib/registry`) | Docker registry for deployed task images (public, password-protected) |
 | ops-controller | `ghcr.io/nick0lay/trigger-ops-controller:sha-<commit>` | Provisions the DigitalOcean supervisor (`ghcr.io/triggerdotdev/supervisor:${TRIGGER_VERSION}`), sets up Postgres→ClickHouse replication, then disables itself |
@@ -56,7 +56,7 @@ Projects created on Railway after 2025-10-16 resolve `*.railway.internal` to IPv
 
 ## ClickHouse
 
-`clickhouse/Dockerfile` pins `clickhouse/clickhouse-server:26.10` and adds `config.d/trigger-dev.xml`, which turns on the MergeTree setting `allow_dimensions_outside_sorting_key`. ClickHouse 26.10 and later reject Trigger.dev's migration 022 (`errors_v1`) without it (`Code: 36 ... BAD_ARGUMENTS`).
+`clickhouse/Dockerfile` pins `clickhouse/clickhouse-server:26.11` and adds `config.d/trigger-dev.xml`, which turns on the MergeTree setting `allow_dimensions_outside_sorting_key`. ClickHouse 26.11 and later reject Trigger.dev's migration 022 (`errors_v1`) without it (`Code: 36 ... BAD_ARGUMENTS`).
 
 ClickHouse can only move forward. An older version can't read data written by a newer one: 26.2 crash-loops on a 26.10 data directory. Raise `CLICKHOUSE_IMAGE_TAG`, never lower it.
 
@@ -107,7 +107,7 @@ After the deploy, the supervisor usually connects within about 5 minutes; allow 
 2. The webapp applies new migrations on boot.
 3. Changing `TRIGGER_VERSION` redeploys the ops-controller. It destroys the supervisor droplet tagged with the old version, waits until it is gone and creates a new one. Runs queue in the meantime.
 4. The ops-controller finds the worker token in older webapp deployments and keeps it as its own `TRIGGER_WORKER_TOKEN` variable, so webapp redeploys don't break supervisor re-creation.
-5. ClickHouse: the version comes from `CLICKHOUSE_IMAGE_TAG` in `clickhouse/Dockerfile` (default `26.10`). To change it, add a `CLICKHOUSE_IMAGE_TAG` variable to the ClickHouse service; Railway passes it to the build. Only raise it, never lower it (an older server can't read a newer data directory), and check upstream's release notes for ClickHouse requirements first.
+5. ClickHouse: the version comes from `CLICKHOUSE_IMAGE_TAG` in `clickhouse/Dockerfile` (default `26.11`). To change it, add a `CLICKHOUSE_IMAGE_TAG` variable to the ClickHouse service; Railway passes it to the build. Only raise it, never lower it (an older server can't read a newer data directory), and check upstream's release notes for ClickHouse requirements first.
 
 If you reset or recreate Postgres, the webapp creates a new worker group and prints a new worker token on its next boot. Delete `TRIGGER_WORKER_TOKEN` on the ops-controller and redeploy it, so it picks up the new token. Otherwise the supervisor keeps the old token and runs stay queued.
 
