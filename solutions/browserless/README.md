@@ -1,4 +1,4 @@
-# Browserless 2.64 (Chromium)
+# Browserless 2.65 (Chromium)
 
 Headless Chrome as a service. This template runs [Browserless](https://github.com/browserless/browserless) v2 from the official image `ghcr.io/browserless/chromium:v2.65.0` on Railway, behind a generated token. Connect Puppeteer or Playwright over a websocket, or call the REST API for page content, screenshots, PDFs and scraping, from n8n, Flowise, LangChain, browser agents or your own code.
 
