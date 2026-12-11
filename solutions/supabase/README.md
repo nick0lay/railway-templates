@@ -33,11 +33,11 @@ Self-hosted [Supabase](https://github.com/supabase/supabase) on Railway: Postgre
 | Service | Source | Role |
 |---------|--------|------|
 | Supabase | `caddy:2.10.2-alpine` | API gateway (public). Routes to every service, checks API keys, translates the opaque `sb_` keys to JWTs, puts Studio behind a login. Holds the URL and keys you use in apps |
-| Postgres | `supabase/postgres:17.6.1.136` | Database with Supabase's extensions and roles (private network, plus a TCP proxy). Data on a volume |
-| Auth | `supabase/gotrue:v2.197.0` | Sign-up, login, sessions, password reset, OAuth (private) |
+| Postgres | `supabase/postgres:17.12.0.005` | Database with Supabase's extensions and roles (private network, plus a TCP proxy). Data on a volume |
+| Auth | `supabase/gotrue:v2.199.0` | Sign-up, login, sessions, password reset, OAuth (private) |
 | REST | `postgrest/postgrest:v14.18` | REST and GraphQL API generated from your tables (private) |
-| Realtime | `supabase/realtime:v2.148.3` | Database change streams, broadcast and presence over WebSockets (private) |
-| Storage | `supabase/storage-api:v1.89.12` | File storage with access policies, files on a volume (private) |
+| Realtime | `supabase/realtime:v2.180.3` | Database change streams, broadcast and presence over WebSockets (private) |
+| Storage | `supabase/storage-api:v1.101.1` | File storage with access policies, files on a volume (private) |
 | Meta | `supabase/postgres-meta:v0.100.0` | Database metadata API used by Studio (private) |
 | Studio | `supabase/studio:2026.11.02-sha-a05e7ec` | Dashboard: table editor, SQL editor, auth users, storage browser (private, served through the gateway). Saved SQL snippets on a volume |
 
