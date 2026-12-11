@@ -31,7 +31,7 @@ Self-hosted [Plane](https://github.com/makeplane/plane) on Railway: open-source 
 
 | Service | Source | Role |
 |---------|--------|------|
-| Plane | `makeplane/plane-aio-community:v1.5.0` | Web app, admin panel, spaces, API, worker, scheduler, real-time server and proxy in one container (public). Migrates the database on start |
+| Plane | `makeplane/plane-aio-community:v1.5.1` | Web app, admin panel, spaces, API, worker, scheduler, real-time server and proxy in one container (public). Migrates the database on start |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Workspaces, projects, work items, users (private) |
 | Redis | `redis:8.12` | Cache, append-only file on a volume (private) |
 | RabbitMQ | `rabbitmq:3.13.7-alpine` | Queue for background jobs: activity history, notifications, emails, webhooks (private) |
@@ -91,7 +91,7 @@ Add the domain to the `Plane` service, then set `DOMAIN_NAME=your-domain` (witho
 
 ## Upgrading
 
-Change the image tag of the `Plane` service (for example `makeplane/plane-aio-community:v1.5.0`). Plane migrates the database on start and can't go back to an older version after that. Read the [release notes](https://github.com/makeplane/plane/releases) first, and back up Postgres before a major upgrade.
+Change the image tag of the `Plane` service (for example `makeplane/plane-aio-community:v1.5.1`). Plane migrates the database on start and can't go back to an older version after that. Read the [release notes](https://github.com/makeplane/plane/releases) first, and back up Postgres before a major upgrade.
 
 ## Troubleshooting
 
