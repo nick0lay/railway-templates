@@ -70,7 +70,7 @@ CH-UI opens with a pre-configured connection named "Railway ClickHouse" pointing
 |----------|---------|-------------|
 | `CLICKHOUSE_PASSWORD` | `${{secret(32)}}` | Database password (auto-generated) |
 | `CLICKHOUSE_USER` | `default` | Database username |
-| `CLICKHOUSE_IMAGE_TAG` | `latest` | ClickHouse Docker image tag (see [Image Tags](#image-tags)) |
+| `CLICKHOUSE_IMAGE_TAG` | `26.8` | ClickHouse Docker image tag (see [Image Tags](#image-tags)) |
 | `CLICKHOUSE_DB` | - | Optional: database to create on startup |
 | `CLICKHOUSE_ACCESS_MANAGEMENT` | `0` | Enable SQL-driven access management (`1` to enable) |
 
@@ -100,7 +100,8 @@ The `CLICKHOUSE_IMAGE_TAG` variable controls the ClickHouse version:
 
 | Tag | Description |
 |-----|-------------|
-| `latest` | Latest stable release (recommended) |
+| `26.8` | LTS release (default, tested) |
+| `latest` | Newest release (26.11 failed to start when tested on 2026-11-30) |
 | `25.7.4.11` | Specific version |
 | `25.7.4.11-alpine` | Alpine variant (smaller image) |
 | `25.7` | Latest patch in a release branch |
