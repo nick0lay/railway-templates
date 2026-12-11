@@ -2,7 +2,7 @@
 
 AI agents on WhatsApp, built visually and deployed on Railway. [Evolution API](https://github.com/evolution-foundation/evolution-api) connects a WhatsApp number by scanning a QR code, with no Meta Business approval. [Flowise](https://github.com/FlowiseAI/Flowise) is a drag-and-drop builder for LLM agents, chatbots and RAG flows. Each incoming WhatsApp message goes to a Flowise flow, and the flow's answer is sent back to the chat. Both apps are pinned to stable releases, and the Flowise integration in Evolution API is already turned on. The Flowise owner account is created at deploy time, and every public page needs a key or a login.
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/evolution-api-23-flowise-31?referralCode=CG2P3Y&utm_medium=integration&utm_source=template&utm_campaign=generic)
+> This template is not on the Railway marketplace at the moment.
 
 ## Architecture
 
