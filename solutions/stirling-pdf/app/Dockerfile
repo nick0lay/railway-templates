@@ -1,4 +1,4 @@
-FROM stirlingtools/stirling-pdf:3.5.0
+FROM stirlingtools/stirling-pdf:3.6.1
 
 # Copy custom entrypoint that sets up symlinks for single volume
 COPY entrypoint.sh /entrypoint.sh
