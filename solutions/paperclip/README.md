@@ -106,7 +106,7 @@ Paperclip is licensed under the [MIT License](https://github.com/paperclipai/pap
 
 ## Testing
 
-Tested on 2026-11-23 with Paperclip 2026.1221.0, deployed from the template draft into a throwaway Railway project: both services healthy, the database migrated on first start, and Postgres had no public domain or TCP proxy.
+Tested on 2026-11-23 with Paperclip 2026.1117.0, deployed from the template draft into a throwaway Railway project: both services healthy, the database migrated on first start, and Postgres had no public domain or TCP proxy.
 
 The owner was created as instance admin on first start (`owner-setup: created owner (instance admin)`), and health reported `bootstrapStatus: ready` in authenticated/public mode. Anonymous API requests were refused, the first-admin claim route returned 404, a sign-up request was rejected (`EMAIL_PASSWORD_SIGN_UP_DISABLED`) and that email could not sign in, and a wrong password was refused. The owner signed in with the generated password and created a company, an issue and an agent through the API, and all three were listed back. Idle memory was about 0.4 GB for Paperclip and 0.16 GB for Postgres.
 
