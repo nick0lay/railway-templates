@@ -29,14 +29,14 @@ Self-hosted [ERPNext](https://github.com/frappe/erpnext) v16 on Railway: open-so
 
 | Service | Source | Role |
 |---------|--------|------|
-| ERPNext | `frappe/erpnext:v16.60.0` | Web server, realtime server, background worker, scheduler and nginx in one container (public). Site config and attachments on a volume |
-| MariaDB | `mariadb:11.8.9` | Database, with the utf8mb4 settings Frappe requires (private, volume) |
+| ERPNext | `frappe/erpnext:v16.64.2` | Web server, realtime server, background worker, scheduler and nginx in one container (public). Site config and attachments on a volume |
+| MariaDB | `mariadb:11.8.10` | Database, with the utf8mb4 settings Frappe requires (private, volume) |
 | Redis Cache | `redis:8.12` | Cache, in memory only, least-recently-used eviction at 256 MB (private) |
 | Redis Queue | `redis:8.12` | Background job queue and realtime events, append-only file on a volume (private) |
 
 ## What this template does differently
 
-- **Official images, current version.** Frappe's own `frappe/erpnext` image at v16.60.0 and MariaDB 11.8, the versions in Frappe's compose files, instead of third-party all-in-one images, MariaDB 10.6 or Redis 6.
+- **Official images, current version.** Frappe's own `frappe/erpnext` image at v16.64.2 and MariaDB 11.8, the versions in Frappe's compose files, instead of third-party all-in-one images, MariaDB 10.6 or Redis 6.
 - **Site created for you.** On first start the container creates the site, installs ERPNext and sets the Administrator password from the generated `ADMIN_PASSWORD`. Later starts skip this. If the image version changes, the container runs `bench migrate` once before starting.
 - **Everything that needs the site files in one service.** Frappe's compose file runs web, realtime, workers and scheduler as separate containers sharing one `sites` volume. Railway volumes can't be shared, so they run together in the ERPNext service, with the volume on `sites/`. If any process stops, the container exits and Railway restarts it.
 - **Background jobs and scheduler on.** One worker serves the long, default and short queues, and the scheduler is enabled, so emails, recurring documents and auto-repeat work.
@@ -104,7 +104,7 @@ Add the domain to the `ERPNext` service, set `HOST_NAME` to `https://your-domain
 
 ## Upgrading
 
-Change the image tag of the `ERPNext` service to a newer v16 release (for example `frappe/erpnext:v16.60.0`) and redeploy. On start, the container notices the new version and runs `bench migrate`. Back up first: in ERPNext, **Backups** can download the database and files, or snapshot the MariaDB and ERPNext volumes. Major upgrades (v16 to v17) need Frappe's upgrade notes; read them before changing the major version.
+Change the image tag of the `ERPNext` service to a newer v16 release (for example `frappe/erpnext:v16.64.2`) and redeploy. On start, the container notices the new version and runs `bench migrate`. Back up first: in ERPNext, **Backups** can download the database and files, or snapshot the MariaDB and ERPNext volumes. Major upgrades (v16 to v17) need Frappe's upgrade notes; read them before changing the major version.
 
 ## Troubleshooting
 
