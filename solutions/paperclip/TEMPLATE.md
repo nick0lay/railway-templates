@@ -43,7 +43,7 @@ This template creates your owner account at deploy, keeps sign-ups closed and tu
 - Creates the owner (instance admin) on first start, so nobody else can claim your instance
 - Keeps sign-ups closed (`PAPERCLIP_AUTH_DISABLE_SIGN_UP=true`)
 - Runs in authenticated mode with public exposure, which turns off the "claim this instance" page that private mode shows the first visitor
-- Uses the official image, pinned to Paperclip 2026.1117.0 instead of `latest`
+- Uses the official image, pinned to Paperclip 2026.1221.0 instead of `latest`
 - Generates the session secret and the master key that encrypts stored secrets
 - Keeps agent workspaces and instance files on a volume, and PostgreSQL 18 on a volume with no public TCP proxy
 - Applies database migrations on start, checks health on `/api/health` and restarts a crashed service
