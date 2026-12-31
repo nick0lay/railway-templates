@@ -6,7 +6,7 @@ SillyTavern is a popular open-source chat and roleplay frontend for large langua
 
 SillyTavern is a single Node.js server that keeps everything in files: its config, characters, chats, settings, API keys and installed extensions. A hosted instance needs a login on every page, because anyone who reaches it can read your chats and use your API keys. It also needs all of those files on persistent storage and a pinned version, so an update never surprises you.
 
-This template runs the official image at the stable 1.19.1 release. A generated password protects every page and API call, and config, data, server plugins and global extensions all live on one volume.
+This template runs the official image at the stable 1.20.2 release. A generated password protects every page and API call, and config, data, server plugins and global extensions all live on one volume.
 
 ## Common Use Cases
 
@@ -42,7 +42,7 @@ This template runs the official image at the stable 1.19.1 release. A generated 
 - Turns on basic authentication with a generated password. Every page, API call and static file needs it, and failed logins are rate-limited per visitor IP
 - Turns off the IP whitelist, which can't work behind Railway's proxy, and listens on all interfaces
 - Keeps `config/`, `data/`, `plugins/` and global extensions on one volume at `/data`, so settings, chats, characters, API keys and installed extensions survive redeploys
-- Pins SillyTavern 1.19.1, the current stable release, instead of `latest`
+- Pins SillyTavern 1.20.2, the current stable release, instead of `latest`
 - Uses the official image, with no custom build, and restarts the service if it crashes
 
 **Notes:** there is no healthcheck, because SillyTavern has no page that works without the password. Anyone with the password can read your chats and use your API keys, so keep it secret and use keys with spending limits. To give each person their own space, turn on user accounts (see the README). Upgrade by changing the image tag. SillyTavern is AGPL-3.0 licensed. This template is not affiliated with the SillyTavern team.

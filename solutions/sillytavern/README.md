@@ -33,14 +33,14 @@ Self-hosted [SillyTavern](https://github.com/SillyTavern/SillyTavern) on Railway
 
 | Service | Source | Role |
 |---------|--------|------|
-| SillyTavern | `ghcr.io/sillytavern/sillytavern:1.19.1` | Web UI and API (public, password-protected, volume at `/data`). No healthcheck: every route needs the password |
+| SillyTavern | `ghcr.io/sillytavern/sillytavern:1.20.2` | Web UI and API (public, password-protected, volume at `/data`). No healthcheck: every route needs the password |
 
 ## What this template does differently
 
 - **A password on every route.** Basic authentication is on with a generated password. Without it, the UI, the API, the CSRF token endpoint and even the static files answer 401. Failed logins are limited to 5 per minute per visitor IP, taken from Railway's proxy headers.
 - **Everything persistent on one volume.** The start command links `config/`, `data/`, `plugins/` and `public/scripts/extensions/third-party/` to the `/data` volume before running the image's own entrypoint. Settings, chats, characters, API keys, server plugins and extensions installed for all users survive redeploys. Templates that mount only `data/` lose global extensions and plugins on every redeploy.
 - **Railway-ready networking.** The IP whitelist is off (Railway's proxy addresses change, so it would lock you out), the server listens on all interfaces, and the untrusted-host warning for the Railway domain is silenced.
-- **Stable, pinned version.** It runs 1.19.1, the current stable release, instead of `latest`.
+- **Stable, pinned version.** It runs 1.20.2, the current stable release, instead of `latest`.
 - **Official image, no custom build.** Upgrades are a tag change.
 
 ## After deploy
