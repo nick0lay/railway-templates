@@ -101,7 +101,7 @@ Change the image tag to a newer release (see [releases](https://github.com/Silly
 
 ## Testing
 
-Tested on Railway on 2026-11-23 with SillyTavern 1.20.2. The service was running about 30 seconds after the deploy started, and idle memory was about 0.15 GB. Without the password, the UI, the API, the CSRF token endpoint and static files returned 401, and a wrong password or user name was refused. With the password, the UI loaded, settings were saved and read back with a CSRF token, a character was created, and an extension was installed for all users. After a redeploy, the password still worked, and the settings, the character, the extension and `config.yaml` were still on the volume. Not tested: connecting a model provider, chat generation and user accounts mode.
+Tested on Railway on 2026-11-23 with SillyTavern 1.19.1. The service was running about 30 seconds after the deploy started, and idle memory was about 0.15 GB. Without the password, the UI, the API, the CSRF token endpoint and static files returned 401, and a wrong password or user name was refused. With the password, the UI loaded, settings were saved and read back with a CSRF token, a character was created, and an extension was installed for all users. After a redeploy, the password still worked, and the settings, the character, the extension and `config.yaml` were still on the volume. Not tested: connecting a model provider, chat generation and user accounts mode.
 
 ## License
 
