@@ -26,7 +26,7 @@ Self-hosted [NocoDB](https://github.com/nocodb/nocodb) on Railway: an open-sourc
 
 | Service | Source | Role |
 |---------|--------|------|
-| NocoDB | `nocodb/nocodb:2026.11.0` | Spreadsheet UI and API (public, login required) |
+| NocoDB | `nocodb/nocodb:2026.12.2` | Spreadsheet UI and API (public, login required) |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | NocoDB's metadata and your tables (private) |
 | Bucket | Railway Bucket | File attachments (private) |
 
@@ -74,7 +74,7 @@ Change the NocoDB image tag in the service settings to a newer release from [Noc
 
 ## Testing
 
-Tested on 2026-11-08 with a clean deploy of this config:
+Tested on 2026.12.28 with a clean deploy of this config:
 
 - Health check 200. The API without a login, a wrong password and an unknown user were refused, and so was a stranger's sign-up ("Not allowed to signup").
 - The admin signed in as super admin, and the invite-only setting was on.
