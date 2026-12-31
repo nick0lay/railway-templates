@@ -32,7 +32,7 @@ Self-hosted [Evolution API](https://github.com/evolution-foundation/evolution-ap
 
 | Service | Source | Role |
 |---------|--------|------|
-| Evolution API | `evoapicloud/evolution-api:v2.4.0` | REST API and manager UI (public). Migrates the database on start |
+| Evolution API | `evoapicloud/evolution-api:v2.3.8` | REST API and manager UI (public). Migrates the database on start |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Instances, WhatsApp sessions, messages, contacts, chats, labels (private) |
 | Redis | `redis:8.12` | Cache, append-only file on a volume (private) |
 
@@ -113,7 +113,7 @@ Add the domain to the `Evolution API` service, then set `SERVER_URL=https://your
 
 ## Upgrading
 
-Change the image tag of the `Evolution API` service (for example `evoapicloud/evolution-api:v2.4.0` once it's released). Evolution API migrates the database on start. Read the [release notes](https://github.com/evolution-foundation/evolution-api/releases) first and back up Postgres before upgrading; avoid `latest`, `homolog` and `-rc` tags in production.
+Change the image tag of the `Evolution API` service (for example to a newer `v2.3.x`). Evolution API migrates the database on start. Read the [release notes](https://github.com/evolution-foundation/evolution-api/releases) first and back up Postgres before upgrading; avoid `latest`, `homolog` and `-rc` tags in production. Version 2.4 requires a license activation: until the instance is registered, the business routes answer `503 LICENSE_REQUIRED`, so this template stays on 2.3.
 
 ## Troubleshooting
 
