@@ -32,7 +32,7 @@ Self-hosted [Evolution API](https://github.com/evolution-foundation/evolution-ap
 
 | Service | Source | Role |
 |---------|--------|------|
-| Evolution API | `evoapicloud/evolution-api:v2.3.8` | REST API and manager UI (public). Migrates the database on start |
+| Evolution API | `evoapicloud/evolution-api:v2.4.0` | REST API and manager UI (public). Migrates the database on start |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Instances, WhatsApp sessions, messages, contacts, chats, labels (private) |
 | Redis | `redis:8.12` | Cache, append-only file on a volume (private) |
 
