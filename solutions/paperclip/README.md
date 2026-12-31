@@ -28,7 +28,7 @@ Self-hosted [Paperclip](https://github.com/paperclipai/paperclip) on Railway: an
 
 | Service | Source | Role |
 |---------|--------|------|
-| Paperclip | `ghcr.io/paperclipai/paperclip:2026.1117.0` | Board UI, API and agent runtime (public). Migrates the database on start, healthcheck `/api/health`, volume `/paperclip` |
+| Paperclip | `ghcr.io/paperclipai/paperclip:2026.1221.0` | Board UI, API and agent runtime (public). Migrates the database on start, healthcheck `/api/health`, volume `/paperclip` |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | All Paperclip data (private, volume, no TCP proxy) |
 
 ## What this template does differently
@@ -37,7 +37,7 @@ Self-hosted [Paperclip](https://github.com/paperclipai/paperclip) on Railway: an
 - **Public mode, no claim page.** `PAPERCLIP_DEPLOYMENT_MODE=authenticated` with `PAPERCLIP_DEPLOYMENT_EXPOSURE=public`: login everywhere, an explicit public URL, rate-limited login, and no browser claim of the instance.
 - **Sign-ups closed.** `PAPERCLIP_AUTH_DISABLE_SIGN_UP=true`. Open them briefly when you invite a teammate (see "After deploy").
 - **Generated secrets.** `BETTER_AUTH_SECRET` signs sessions; `PAPERCLIP_SECRETS_MASTER_KEY` encrypts the provider keys and other secrets you store in Paperclip. Both are fixed in variables, so they survive a lost volume.
-- **Pinned version.** Paperclip 2026.1117.0 and PostgreSQL 18 instead of `latest`. Paperclip migrates the database on start (`PAPERCLIP_MIGRATION_AUTO_APPLY=true`), so you upgrade when you choose.
+- **Pinned version.** Paperclip 2026.1221.0 and PostgreSQL 18 instead of `latest`. Paperclip migrates the database on start (`PAPERCLIP_MIGRATION_AUTO_APPLY=true`), so you upgrade when you choose.
 - **State on volumes.** Agent workspaces and instance files live on the `/paperclip` volume (the image's entrypoint fixes its ownership), the database on the Postgres volume. Postgres is private.
 - **Healthcheck and restart policy.** Railway waits for `/api/health` before it switches traffic, and restarts a crashed service.
 - **Privacy default.** Paperclip's anonymous usage telemetry is off (`PAPERCLIP_TELEMETRY_DISABLED=1`).
@@ -84,7 +84,7 @@ Add the domain to the `Paperclip` service, then set `PAPERCLIP_PUBLIC_URL=https:
 
 ## Upgrading
 
-Change the image tag of `Paperclip` to a newer release (see [releases](https://github.com/paperclipai/paperclip/releases); image tags have no `v`, for example `2026.1117.0`). Paperclip migrates the database on start. Back up Postgres first; a migrated database can't go back to an older version.
+Change the image tag of `Paperclip` to a newer release (see [releases](https://github.com/paperclipai/paperclip/releases); image tags have no `v`, for example `2026.1221.0`). Paperclip migrates the database on start. Back up Postgres first; a migrated database can't go back to an older version.
 
 ## Limits of public mode
 
