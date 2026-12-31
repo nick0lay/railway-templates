@@ -33,7 +33,7 @@ Self-hosted [Open Notebook](https://github.com/lfnovo/open-notebook) on Railway:
 |---------|--------|------|
 | Open Notebook | `lfnovo/open_notebook:1.16.0` | Web app, API and background worker in one container (public, password). Uploaded files on a volume |
 | SurrealDB | `surrealdb/surrealdb:v2.7.0` | Database for notebooks, sources, notes, embeddings and the job queue (private, volume) |
-| Kokoro | `ghcr.io/remsky/kokoro-fastapi-cpu:v0.10.0` | OpenAI-compatible text-to-speech with 70+ voices, model included in the image (private) |
+| Kokoro | `ghcr.io/remsky/kokoro-fastapi-cpu:v0.11.1` | OpenAI-compatible text-to-speech with 70+ voices, model included in the image (private) |
 
 ## What this template does differently
 
