@@ -1,4 +1,4 @@
-# SillyTavern 1.19
+# SillyTavern 1.20
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/sillytavern-119?referralCode=CG2P3Y&utm_medium=integration&utm_source=template&utm_campaign=generic)
 
