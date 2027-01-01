@@ -1,4 +1,4 @@
-# Evolution API
+# Evolution API 2.3 (no activation)
 
 Self-hosted [Evolution API](https://github.com/evolution-foundation/evolution-api) on Railway: a REST API for WhatsApp that connects by scanning a QR code, like WhatsApp Web, with no Meta Business approval needed. It runs a pinned stable release with Postgres for instances, messages and contacts and Redis for cache. The global API key is generated, and the WhatsApp sessions are stored in Postgres, so they survive redeploys.
 
@@ -38,7 +38,7 @@ Self-hosted [Evolution API](https://github.com/evolution-foundation/evolution-ap
 
 ## What this template does differently
 
-- **Pinned stable release.** Evolution API 2.3.8, the latest stable release. The image's `latest` tag currently points to a 2.4.0 release candidate, so templates on `latest` run a pre-release.
+- **No account or activation needed.** Evolution API 2.3.8, the latest 2.3 release. From 2.4 every instance must be registered with an account on the Evolution licensing server before its API answers; 2.3 works right after deploy.
 - **Messages and contacts stored.** Evolution API stores messages, contacts and chats only when the `DATABASE_SAVE_*` variables are `true`. This template sets them, so the `findMessages`, `findContacts` and `findChats` endpoints and the manager's chat view have data.
 - **Sessions in Postgres.** WhatsApp sessions are kept in Postgres, not Redis (`CACHE_REDIS_SAVE_INSTANCES=false`), so a Redis restart doesn't log your numbers out. A volume on `/evolution/instances` keeps instance files too.
 - **Global API key generated** (64 hex characters). Every endpoint except the welcome page needs it in the `apikey` header.

@@ -1,4 +1,4 @@
-# Deploy and Host Evolution API on Railway
+# Deploy and Host Evolution API 2.3 (no activation) on Railway
 
 Evolution API is an open-source REST API for WhatsApp. You connect a number by scanning a QR code, like WhatsApp Web, with no Meta Business approval, then send and receive messages, media and group events over HTTP and webhooks. It integrates with n8n, Typebot, Chatwoot, Dify and OpenAI.
 
@@ -46,7 +46,7 @@ curl -X POST "https://<your-domain>/message/sendText/<instance>" \
 
 **This template:**
 
-- Pins Evolution API 2.3.8, the latest stable release (the image's `latest` tag is a 2.4.0 release candidate), PostgreSQL 18 and Redis 8.12
+- Pins Evolution API 2.3.8, PostgreSQL 18 and Redis 8.12. No account or license activation needed: from 2.4 Evolution API must be registered with the vendor before its API answers, 2.3 works right after deploy
 - Generates a 64-character global API key; every endpoint except the welcome page requires it
 - Stores WhatsApp sessions in PostgreSQL, not Redis, so a restart doesn't log your numbers out
 - Saves messages, message updates, contacts, chats, labels and history (`DATABASE_SAVE_*`), so the find endpoints and the manager's chat view have data
