@@ -38,7 +38,7 @@ Self-hosted [Evolution API](https://github.com/evolution-foundation/evolution-ap
 
 ## What this template does differently
 
-- **No account or activation needed.** Evolution API 2.3.8, the latest 2.3 release. From 2.4 every instance must be registered with an account on the Evolution licensing server before its API answers; 2.3 works right after deploy.
+- **No account or activation needed.** Evolution API 2.3.8, the latest 2.3 release. From 2.4 every instance must be registered with an account on the Evolution licensing server before its API answers; 2.3 works right after deploy. If you want 2.4, use [Evolution API 2.4](../evolution-api-24/), which asks for the license email at deploy.
 - **Messages and contacts stored.** Evolution API stores messages, contacts and chats only when the `DATABASE_SAVE_*` variables are `true`. This template sets them, so the `findMessages`, `findContacts` and `findChats` endpoints and the manager's chat view have data.
 - **Sessions in Postgres.** WhatsApp sessions are kept in Postgres, not Redis (`CACHE_REDIS_SAVE_INSTANCES=false`), so a Redis restart doesn't log your numbers out. A volume on `/evolution/instances` keeps instance files too.
 - **Global API key generated** (64 hex characters). Every endpoint except the welcome page needs it in the `apikey` header.
@@ -113,7 +113,7 @@ Add the domain to the `Evolution API` service, then set `SERVER_URL=https://your
 
 ## Upgrading
 
-Change the image tag of the `Evolution API` service (for example to a newer `v2.3.x`). Evolution API migrates the database on start. Read the [release notes](https://github.com/evolution-foundation/evolution-api/releases) first and back up Postgres before upgrading; avoid `latest`, `homolog` and `-rc` tags in production. Version 2.4 requires a license activation: until the instance is registered, the business routes answer `503 LICENSE_REQUIRED`, so this template stays on 2.3.
+Change the image tag of the `Evolution API` service (for example to a newer `v2.3.x`). Evolution API migrates the database on start. Read the [release notes](https://github.com/evolution-foundation/evolution-api/releases) first and back up Postgres before upgrading; avoid `latest`, `homolog` and `-rc` tags in production. Version 2.4 requires a license activation: until the instance is registered, the business routes answer `503 LICENSE_REQUIRED`, so this template stays on 2.3. The [Evolution API 2.4](../evolution-api-24/) template handles the activation.
 
 ## Troubleshooting
 
